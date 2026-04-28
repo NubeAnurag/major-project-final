@@ -14,6 +14,13 @@ function discordReviewsUrl() {
   return '/api/discord/reviews?pending_only=false'
 }
 
+/** Optional public Discord invite URL shown only on the Live Discord page. */
+function discordInviteUrl() {
+  const raw = (import.meta.env.VITE_DISCORD_INVITE_URL || '').trim()
+  if (!raw) return null
+  return raw
+}
+
 /**
  * Local dev: prefer direct FastAPI :7860 — Vite WS proxy is flaky.
  * Production / friends: set VITE_BACKEND_URL so every browser hits YOUR API, not 127.0.0.1 on their machine.
@@ -86,6 +93,7 @@ export default function LiveDiscord({ onBack }) {
   const [lastError, setLastError] = useState(null)
   const bottomRef = useRef(null)
   const wsRef = useRef(null)
+  const inviteUrl = discordInviteUrl()
 
   const sortByTime = (list) =>
     list
@@ -277,6 +285,19 @@ export default function LiveDiscord({ onBack }) {
       <main className="max-w-3xl mx-auto px-4 py-6 space-y-4">
         <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 text-sm text-slate-400">
           <p className="text-slate-300 font-medium mb-1">Stream</p>
+          {inviteUrl && (
+            <p className="mb-2">
+              Join our Discord:{' '}
+              <a
+                href={inviteUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-indigo-300 hover:text-indigo-200 underline underline-offset-2"
+              >
+                {inviteUrl}
+              </a>
+            </p>
+          )}
           <p>
             Messages from your Discord server appear here in real time. Decisions come from your configured
             classifier (RL / local model or OpenAI moderator). Bot actions:{' '}
@@ -329,12 +350,21 @@ export default function LiveDiscord({ onBack }) {
                     <span className="text-xs font-mono text-slate-500">#{r.message_id}</span>
                     <DecisionBadge decision={r.decision} />
                   </div>
-                  <div className="text-xs text-slate-500 mb-1">{r.author_name}</div>
-                  <p className="text-sm text-slate-200 whitespace-pre-wrap break-words">{r.content}</p>
+                  <div className="text-xs text-slate-500 mb-2">{r.author_name}</div>
+                  <div className="rounded-md border border-slate-800 bg-slate-900/70 px-3 py-2">
+                    <p className="text-[11px] uppercase tracking-wide text-slate-500 mb-1">Message</p>
+                    <p className="text-sm text-slate-200 whitespace-pre-wrap break-words">"{r.content}"</p>
+                  </div>
                   <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-slate-500">
                     <span>reason: {r.reason_code}</span>
                     <span>·</span>
                     <span>sev: {r.severity}</span>
+                    {r.severity_label && (
+                      <>
+                        <span>·</span>
+                        <span>sev_label: {r.severity_label}</span>
+                      </>
+                    )}
                     <span>·</span>
                     <span>conf: {r.confidence}</span>
                     {r.classifier_source && (
@@ -344,13 +374,46 @@ export default function LiveDiscord({ onBack }) {
                       </>
                     )}
                   </div>
+                  {(r.safety_status || r.safety_category || r.intent || r.sentiment_label || r.sentiment_subcategory) && (
+                    <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-slate-500">
+                      {r.safety_status && <span>safety: {r.safety_status}</span>}
+                      {r.safety_category && (
+                        <>
+                          <span>·</span>
+                          <span>category: {r.safety_category}</span>
+                        </>
+                      )}
+                      {r.sentiment_label && (
+                        <>
+                          <span>·</span>
+                          <span>sentiment: {r.sentiment_label}</span>
+                        </>
+                      )}
+                      {r.sentiment_subcategory && (
+                        <>
+                          <span>·</span>
+                          <span>subcategory: {r.sentiment_subcategory}</span>
+                        </>
+                      )}
+                      {r.intent && (
+                        <>
+                          <span>·</span>
+                          <span>intent: {r.intent}</span>
+                        </>
+                      )}
+                    </div>
+                  )}
                   {r.explanation && (
-                    <p className="mt-1 text-xs text-slate-400 italic">{r.explanation}</p>
+                    <div className="mt-2 rounded-md border border-slate-800 bg-slate-900/50 px-3 py-2">
+                      <p className="text-[11px] uppercase tracking-wide text-slate-500 mb-1">AI Comment</p>
+                      <p className="text-xs text-slate-400 italic">"{r.explanation}"</p>
+                    </div>
                   )}
                   <BotActions actions={r.bot_actions} />
-                  <div className="mt-1 text-[10px] text-slate-600">
+                  <div className="mt-2 text-[10px] text-slate-600">
                     {r.action_taken} · {r.status}
                     {e.type === 'discord_review' && ' · manual review'}
+                    {r.model ? ` · ${r.model}` : ''}
                   </div>
                 </div>
               )

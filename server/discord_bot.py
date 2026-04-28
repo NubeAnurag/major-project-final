@@ -7,7 +7,6 @@ from typing import Optional
 
 import discord
 
-from server.discord_classifier import classify_discord_message
 from server.discord_live_hub import broadcast_event
 
 
@@ -31,6 +30,12 @@ class ModerationRecord:
     escalated: bool = False
     bot_actions: list[str] = field(default_factory=list)
     classifier_source: str = ""
+    safety_status: str = ""
+    safety_category: str = ""
+    severity_label: str = ""
+    intent: str = ""
+    sentiment_label: str = ""
+    sentiment_subcategory: str = ""
 
 
 class DiscordModerationService:
@@ -86,7 +91,13 @@ class DiscordModerationService:
     async def _handle_message(self, message: discord.Message) -> None:
         author_display = str(message.author)
         try:
-            moderation, classifier_source = classify_discord_message(message.content, author_display)
+            from server.moderation_core import moderate_content_core
+
+            # Use the exact same runtime as /moderate (AI Moderator section).
+            # Important: keep the same platform value as AI Moderator default so
+            # Qwen receives an identical prompt and decisions match exactly.
+            moderation = moderate_content_core(message.content, "social_media")
+            classifier_source = "core_runtime"
         except Exception as exc:
             print(f"[discord] moderation failed for {message.id}: {exc}")
             err_record = ModerationRecord(
@@ -166,6 +177,12 @@ class DiscordModerationService:
             escalated=escalated,
             bot_actions=bot_actions,
             classifier_source=classifier_source,
+            safety_status=((moderation.get("safety") or {}).get("status") or ""),
+            safety_category=((moderation.get("safety") or {}).get("category") or ""),
+            severity_label=(moderation.get("severity_label") or ""),
+            intent=(moderation.get("intent") or ""),
+            sentiment_label=((moderation.get("sentiment") or {}).get("label") or ""),
+            sentiment_subcategory=((moderation.get("sentiment") or {}).get("subcategory") or ""),
         )
 
         with self._lock:

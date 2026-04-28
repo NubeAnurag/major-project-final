@@ -694,7 +694,7 @@ def _prewarm_rl_classifier():
     import os
     if str(os.getenv("USE_LOCAL_LLM", "false")).strip().lower() not in ("true", "1", "yes", "y"):
         return
-    if os.getenv("DISCORD_CLASSIFIER", "").strip().lower() not in ("rl", "auto"):
+    if os.getenv("DISCORD_CLASSIFIER", "").strip().lower() not in ("", "core", "rl", "auto"):
         return
 
     def _load():
@@ -716,6 +716,9 @@ def _prewarm_ocr():
 
 @app.on_event("startup")
 async def startup_discord_and_live_hub():
+    # Keep Discord moderation aligned with AI Moderator unless explicitly overridden.
+    if not os.getenv("DISCORD_CLASSIFIER", "").strip():
+        os.environ["DISCORD_CLASSIFIER"] = "core"
     live_hub.set_main_loop(asyncio.get_running_loop())
     discord_service.start()
     _prewarm_rl_classifier()

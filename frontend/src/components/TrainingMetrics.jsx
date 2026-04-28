@@ -29,7 +29,9 @@ function statusUrl() {
 }
 
 function colabNotebookUrl() {
-  return (import.meta.env.VITE_COLAB_NOTEBOOK_URL || '').trim()
+  const envUrl = (import.meta.env.VITE_COLAB_NOTEBOOK_URL || '').trim()
+  if (envUrl) return envUrl
+  return 'https://colab.research.google.com/drive/1LogTk7nt9GZs9tmhXi7b9tu1E-Uom450#scrollTo=lNYhCiboJ9bH'
 }
 
 function fmt(n, digits = 3) {
@@ -108,11 +110,17 @@ export default function TrainingMetrics({ onBack }) {
           const res = await api.remoteTrainStatus(remoteJob.job_id)
           if (res?.job) {
             setRemoteJob(res.job)
-            return
+            if (res.job.status === 'running' || res.job.status === 'claimed') return
           }
         }
-        const jobs = await api.remoteTrainJobs(1)
-        if (jobs?.jobs?.length) setRemoteJob(jobs.jobs[0])
+        const jobs = await api.remoteTrainJobs(30)
+        if (jobs?.jobs?.length) {
+          const active =
+            jobs.jobs.find((j) => j.status === 'running' || j.status === 'claimed') ||
+            jobs.jobs.find((j) => j.status === 'queued') ||
+            jobs.jobs[0]
+          if (active) setRemoteJob(active)
+        }
       } catch {}
     }, 4000)
     return () => clearInterval(id)

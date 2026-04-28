@@ -1,6 +1,16 @@
 .env
+.env.local
+*.env.local
 .venv/
 __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
+
+# Build / generated artifacts
+frontend/node_modules/
+frontend/dist/
+output/
+
+# Local terminal logs
+/tmp/

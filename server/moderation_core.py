@@ -72,13 +72,24 @@ def moderate_content_core(content: str, platform: str = "social_media") -> dict[
     qwen = _qwen_action(content, platform)
     if qwen:
         merged = {**rich}
-        rich_safe = (rich.get("safety") or {}).get("status") == "Safe"
+        rich_status = (rich.get("safety") or {}).get("status", "Safe")
+        rich_safe = rich_status == "Safe"
+        rich_sensitive = rich_status == "Sensitive"
+        rich_decision = rich.get("decision", "approve")
         qwen_decision = qwen.get("decision")
 
-        # Guardrail: do not let Qwen flip clearly safe rich classifications into
-        # remove/escalate. This prevents over-blocking while still using Qwen for
-        # richer explanation/confidence traces.
-        allow_decision_override = not (rich_safe and qwen_decision in ("remove", "escalate"))
+        # Guardrails:
+        #   1. Don't let Qwen flip clearly Safe content into remove/escalate.
+        #   2. Don't let Qwen flip a rich "escalate" decision (Sensitive content)
+        #      into remove or approve — preserve human-review escalations.
+        #   3. Don't let Qwen downgrade Sensitive content to approve.
+        allow_decision_override = True
+        if rich_safe and qwen_decision in ("remove", "escalate"):
+            allow_decision_override = False
+        if rich_decision == "escalate" and qwen_decision in ("approve", "remove"):
+            allow_decision_override = False
+        if rich_sensitive and qwen_decision == "approve":
+            allow_decision_override = False
 
         for key in ("reason_code", "severity", "confidence", "explanation"):
             if key in qwen and qwen[key] not in (None, ""):

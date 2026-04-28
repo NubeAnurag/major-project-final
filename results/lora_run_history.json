@@ -1,0 +1,118 @@
+[
+  {
+    "run_id": "lora_a7b0923152",
+    "timestamp": "2026-04-28T12:09:24.532564+00:00",
+    "status": "failed",
+    "examples_used": 5,
+    "epochs": 1,
+    "adapter_path": "/Users/anuragmandal/meta hackathon/output/qwen-mod-lora-online",
+    "error": "ImportError: cannot import name 'TFPreTrainedModel' from 'transformers' (/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/transformers/__init__.py)"
+  },
+  {
+    "run_id": "lora_da3a219b89",
+    "timestamp": "2026-04-28T12:13:10.781351+00:00",
+    "status": "success",
+    "examples_used": 5,
+    "epochs": 1,
+    "adapter_path": "/Users/anuragmandal/meta hackathon/output/qwen-mod-lora-online",
+    "error": null
+  },
+  {
+    "run_id": "lora_14e8531fd2",
+    "timestamp": "2026-04-28T12:57:25.805594+00:00",
+    "status": "success",
+    "examples_used": 16,
+    "epochs": 1,
+    "adapter_path": "/Users/anuragmandal/meta hackathon/output/qwen-mod-lora-online",
+    "error": null
+  },
+  {
+    "run_id": "lora_b12b76fe2b",
+    "timestamp": "2026-04-28T13:02:30.133651+00:00",
+    "status": "success",
+    "examples_used": 21,
+    "epochs": 1,
+    "adapter_path": "/Users/anuragmandal/meta hackathon/output/qwen-mod-lora-online",
+    "error": null
+  },
+  {
+    "run_id": "lora_bb6229beb5",
+    "timestamp": "2026-04-28T13:08:42.564986+00:00",
+    "status": "success",
+    "examples_used": 116,
+    "epochs": 1,
+    "adapter_path": "/Users/anuragmandal/meta hackathon/output/qwen-mod-lora-online",
+    "error": null
+  },
+  {
+    "run_id": "lora_96e90e1495",
+    "timestamp": "2026-04-28T13:27:11.248069+00:00",
+    "status": "success",
+    "examples_used": 200,
+    "epochs": 1,
+    "adapter_path": "/Users/anuragmandal/meta hackathon/output/qwen-mod-lora-online",
+    "error": null
+  },
+  {
+    "run_id": "lora_7a79f94135",
+    "timestamp": "2026-04-28T14:07:03.852646+00:00",
+    "status": "success",
+    "examples_used": 200,
+    "epochs": 3,
+    "adapter_path": "/Users/anuragmandal/meta hackathon/output/qwen-mod-lora-online",
+    "error": null
+  },
+  {
+    "run_id": "lora_4fad4beef0",
+    "timestamp": "2026-04-28T14:53:06.849480+00:00",
+    "status": "success",
+    "examples_used": 200,
+    "epochs": 1,
+    "adapter_path": "/Users/anuragmandal/meta hackathon/output/qwen-mod-lora-online",
+    "error": null,
+    "gate_passed": true,
+    "promoted": true,
+    "rolled_back": false,
+    "gold_eval": {
+      "ok": true,
+      "dataset_size": 38,
+      "exact_match_accuracy": 0.9737,
+      "hard_safety_accuracy": 0.9737,
+      "field_accuracy": {
+        "decision": 1.0,
+        "safety_status": 1.0,
+        "safety_category": 0.9737,
+        "severity_label": 1.0,
+        "intent": 0.9737,
+        "sentiment_label": 1.0,
+        "sentiment_subcategory": 1.0
+      },
+      "counts": {
+        "exact_match_correct": 37,
+        "hard_safety_correct": 37,
+        "total_rows": 38
+      },
+      "top_failures": [
+        {
+          "index": 13,
+          "content": "yeah right, that was so helpful",
+          "mismatches": {
+            "safety_category": {
+              "got": "Clean",
+              "expected": "Casual/social"
+            },
+            "intent": {
+              "got": "Inform/Explain",
+              "expected": "Sarcasm"
+            }
+          }
+        }
+      ],
+      "run_id": "lora_4fad4beef0",
+      "timestamp": "2026-04-28T14:53:06.825805+00:00",
+      "min_exact_required": 0.95,
+      "min_hard_required": 0.97,
+      "gate_passed": true
+    }
+  }
+]

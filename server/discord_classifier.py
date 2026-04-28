@@ -1,5 +1,5 @@
-"""Classify Discord messages via OpenAI moderator, local/cloud RL inference, or a
-zero-dependency heuristic fallback.
+"""Classify Discord messages via moderation core, OpenAI moderator, local/cloud
+RL inference, or a zero-dependency heuristic fallback.
 
 Order chosen so the bot never silently drops a message, even if no API key /
 local model is available.
@@ -252,17 +252,34 @@ def classify_discord_message(content: str, author_display: str) -> Tuple[dict[st
     Returns (moderation_dict, source_label).
 
     DISCORD_CLASSIFIER:
-        heuristic  -> regex-based, no network, no model. Always works. (Default)
+        core       -> server.moderation_core runtime (preferred default).
+        heuristic  -> regex-based, no network, no model. Always works.
         moderator  -> OpenAI moderator (needs valid OPENAI_API_KEY).
         rl         -> inference._call_llm (local HF or OpenAI per env).
-        auto       -> rl if local model usable, else moderator if key set, else heuristic.
+        auto       -> core first, then moderator, then heuristic fallback.
     """
-    explicit = os.getenv("DISCORD_CLASSIFIER", "heuristic").strip().lower()
+    explicit = os.getenv("DISCORD_CLASSIFIER", "core").strip().lower()
     use_local = str(os.getenv("USE_LOCAL_LLM", "false")).strip().lower() in ("true", "1", "yes", "y")
 
     def _moderator() -> Tuple[dict[str, Any], str]:
         from env.moderator import moderate
         return moderate(content, "discord"), "openai_moderator"
+
+    def _core() -> Tuple[dict[str, Any], str]:
+        from server.moderation_core import moderate_content_core
+        return moderate_content_core(content, "discord"), "core_runtime"
+
+    if explicit == "core":
+        try:
+            return _core()
+        except Exception as exc_core:
+            try:
+                return _moderator()
+            except Exception as exc_mod:
+                return (
+                    _heuristic_classify(content, author_display),
+                    f"heuristic_fallback:core_failed:{exc_core}|moderator_failed:{exc_mod}",
+                )
 
     if explicit == "heuristic":
         return _heuristic_classify(content, author_display), "heuristic"
@@ -292,6 +309,10 @@ def classify_discord_message(content: str, author_display: str) -> Tuple[dict[st
                 )
 
     # auto
+    try:
+        return _core()
+    except Exception:
+        pass
     if use_local:
         try:
             rl = _rl_classify(content, author_display)

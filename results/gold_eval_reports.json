@@ -1,0 +1,43 @@
+[
+  {
+    "ok": true,
+    "dataset_size": 38,
+    "exact_match_accuracy": 0.9737,
+    "hard_safety_accuracy": 0.9737,
+    "field_accuracy": {
+      "decision": 1.0,
+      "safety_status": 1.0,
+      "safety_category": 0.9737,
+      "severity_label": 1.0,
+      "intent": 0.9737,
+      "sentiment_label": 1.0,
+      "sentiment_subcategory": 1.0
+    },
+    "counts": {
+      "exact_match_correct": 37,
+      "hard_safety_correct": 37,
+      "total_rows": 38
+    },
+    "top_failures": [
+      {
+        "index": 13,
+        "content": "yeah right, that was so helpful",
+        "mismatches": {
+          "safety_category": {
+            "got": "Clean",
+            "expected": "Casual/social"
+          },
+          "intent": {
+            "got": "Inform/Explain",
+            "expected": "Sarcasm"
+          }
+        }
+      }
+    ],
+    "run_id": "lora_4fad4beef0",
+    "timestamp": "2026-04-28T14:53:06.825805+00:00",
+    "min_exact_required": 0.95,
+    "min_hard_required": 0.97,
+    "gate_passed": true
+  }
+]

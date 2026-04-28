@@ -156,6 +156,29 @@ function ResultCard({ entry }) {
             </div>
           )}
 
+          {(moderation.safety || moderation.sentiment || moderation.intent || moderation.severity_label) && (
+            <div className="text-[11px] text-slate-500 flex flex-wrap gap-x-4 gap-y-1">
+              {moderation.safety?.status && (
+                <span>safety: <span className="text-slate-700">{moderation.safety.status}</span></span>
+              )}
+              {moderation.safety?.category && (
+                <span>category: <span className="text-slate-700">{moderation.safety.category}</span></span>
+              )}
+              {moderation.sentiment?.label && (
+                <span>sentiment: <span className="text-slate-700">{moderation.sentiment.label}</span></span>
+              )}
+              {moderation.sentiment?.subcategory && (
+                <span>subcategory: <span className="text-slate-700">{moderation.sentiment.subcategory}</span></span>
+              )}
+              {moderation.intent && (
+                <span>intent: <span className="text-slate-700">{moderation.intent}</span></span>
+              )}
+              {moderation.severity_label && (
+                <span>sev_label: <span className="text-slate-700">{moderation.severity_label}</span></span>
+              )}
+            </div>
+          )}
+
           <div className="text-[11px] text-slate-500 mt-auto flex flex-wrap gap-x-4 gap-y-1">
             {file?.name && <span>file: <span className="text-slate-700">{file.name}</span></span>}
             {reason && <span>reason: <span className="text-slate-700">{reason}</span></span>}

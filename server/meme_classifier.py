@@ -13,7 +13,7 @@ from __future__ import annotations
 import re
 from typing import Any, Dict
 
-from server.discord_classifier import classify_discord_message
+from server.moderation_core import moderate_content_core
 
 
 # --- OCR text normalization -------------------------------------------------
@@ -177,7 +177,8 @@ def classify_meme_text(text: str) -> Dict[str, Any]:
         }
 
     cleaned = _normalize_ocr(text)
-    moderation, source = classify_discord_message(cleaned, "meme_uploader")
+    # Use the exact same runtime as AI Moderator + Discord so OCR cards match.
+    moderation = moderate_content_core(cleaned, "social_media")
     tag = _heuristic_tag(cleaned) or _tag_from_decision(
         moderation.get("decision", "escalate"),
         moderation.get("reason_code", "clean"),
@@ -185,7 +186,7 @@ def classify_meme_text(text: str) -> Dict[str, Any]:
 
     out: Dict[str, Any] = dict(moderation)
     out["tag"] = tag
-    out["classifier_source"] = source
+    out["classifier_source"] = "core_runtime"
     if cleaned != text:
         out["normalized_text"] = cleaned
     return out

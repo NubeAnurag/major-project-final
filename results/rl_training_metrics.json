@@ -1,6 +1,6 @@
 {
   "loaded": true,
-  "updated_at": "2026-04-28T14:43:27.938596+00:00",
+  "updated_at": "2026-04-28T19:46:26.838155+00:00",
   "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
   "before": {
     "policy": "greedy",
@@ -17,9 +17,9 @@
     "policy": "greedy",
     "label": "qwen_greedy",
     "n_posts": 3,
-    "mean_reward": 0.4764,
-    "decision_accuracy": 0.5204,
-    "mean_latency_ms": 15359.01,
+    "mean_reward": 0.6799,
+    "decision_accuracy": 0.6988,
+    "mean_latency_ms": 16144.73,
     "total_llm_calls": 3,
     "wall_clock_ms": 11507.65,
     "model_id": "Qwen/Qwen2.5-0.5B-Instruct"
@@ -66,9 +66,9 @@
     {
       "step": 4,
       "label": "qwen_greedy",
-      "mean_reward": 0.4764,
-      "decision_accuracy": 0.5204,
-      "mean_latency_ms": 15359.01,
+      "mean_reward": 0.6799,
+      "decision_accuracy": 0.6988,
+      "mean_latency_ms": 16144.73,
       "real_measurement": true
     },
     {

@@ -342,7 +342,7 @@ def classify_rich(content: str, platform: str = "social_media") -> dict[str, Any
     elif s.hate_slur or s.hate_targeted:
         safety_category, severity, safety_status = "Hate speech", "High", "Unsafe"
     elif s.harassment or s.targeted_hostility:
-        safety_category, severity, safety_status = "Harassment/Bullying", "High", "Unsafe"
+        safety_category, severity, safety_status = "Harassment/Bullying", "Medium", "Sensitive"
     elif s.graphic:
         safety_category, severity, safety_status = "Graphic content", "Medium", "Unsafe"
     elif s.sexual:
