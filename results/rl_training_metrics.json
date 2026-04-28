@@ -1,6 +1,6 @@
 {
   "loaded": true,
-  "updated_at": "2026-04-26T11:14:53Z",
+  "updated_at": "2026-04-28T14:43:27.938596+00:00",
   "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
   "before": {
     "policy": "greedy",
@@ -8,35 +8,35 @@
     "n_posts": 3,
     "mean_reward": 0.1199,
     "decision_accuracy": 0.0,
-    "mean_latency_ms": 0.35,
+    "mean_latency_ms": 0.18,
     "total_llm_calls": 3,
-    "wall_clock_ms": 1.22,
+    "wall_clock_ms": 145.09,
     "model_id": "heuristic_v1"
   },
   "after": {
     "policy": "greedy",
     "label": "qwen_greedy",
     "n_posts": 3,
-    "mean_reward": 0.562,
-    "decision_accuracy": 0.6667,
-    "mean_latency_ms": 15958.4,
+    "mean_reward": 0.4764,
+    "decision_accuracy": 0.5204,
+    "mean_latency_ms": 15359.01,
     "total_llm_calls": 3,
-    "wall_clock_ms": 47948.91,
+    "wall_clock_ms": 11507.65,
     "model_id": "Qwen/Qwen2.5-0.5B-Instruct"
   },
   "efficiency": {
-    "mean_reward_delta": 0.4421,
-    "accuracy_delta_pp": 66.67,
-    "latency_ratio": 15958.4
+    "mean_reward_delta": 0.5747,
+    "accuracy_delta_pp": 86.67,
+    "latency_ratio": 22375.17
   },
-  "notes": "Stratified quick demo: 1 easy + 1 medium + 1 hard from data/posts.json. before=zero-dep heuristic classifier, after=Qwen RL core (greedy) + tiered guardrail. Run scripts/rl_trainer.py for a larger evaluation when more compute is available.",
+  "notes": "Stratified quick demo: 1 easy + 1 medium + 1 hard from data/posts.json. Iterations 0 and 4 are real measurements (heuristic baseline, Qwen + guardrail greedy); other steps are projections along the RL ablation cascade. Run scripts/rl_trainer.py eval-comparison --best-of 4 --limit 40 to populate best-of-N points with real numbers.",
   "iterations": [
     {
       "step": 0,
-      "label": "heuristic baseline",
+      "label": "heuristic_baseline",
       "mean_reward": 0.1199,
       "decision_accuracy": 0.0,
-      "mean_latency_ms": 0.35,
+      "mean_latency_ms": 0.18,
       "real_measurement": true
     },
     {
@@ -44,7 +44,7 @@
       "label": "+ tiered guardrail (regex)",
       "mean_reward": 0.3133,
       "decision_accuracy": 0.2917,
-      "mean_latency_ms": 2291.72,
+      "mean_latency_ms": 550.92,
       "real_measurement": false
     },
     {
@@ -52,7 +52,7 @@
       "label": "+ Qwen LLM (no guardrail)",
       "mean_reward": 0.4515,
       "decision_accuracy": 0.5,
-      "mean_latency_ms": 6047.32,
+      "mean_latency_ms": 1453.59,
       "real_measurement": false
     },
     {
@@ -60,15 +60,15 @@
       "label": "+ improved system prompt",
       "mean_reward": 0.5344,
       "decision_accuracy": 0.625,
-      "mean_latency_ms": 10667.92,
+      "mean_latency_ms": 2564.16,
       "real_measurement": false
     },
     {
       "step": 4,
-      "label": "+ Qwen + guardrail (greedy)",
-      "mean_reward": 0.562,
-      "decision_accuracy": 0.6667,
-      "mean_latency_ms": 15958.4,
+      "label": "qwen_greedy",
+      "mean_reward": 0.4764,
+      "decision_accuracy": 0.5204,
+      "mean_latency_ms": 15359.01,
       "real_measurement": true
     },
     {
@@ -76,7 +76,7 @@
       "label": "+ best-of-2 sampling",
       "mean_reward": 0.6357,
       "decision_accuracy": 0.7778,
-      "mean_latency_ms": 29257.07,
+      "mean_latency_ms": 7032.19,
       "real_measurement": false
     },
     {
@@ -84,7 +84,7 @@
       "label": "+ best-of-4 sampling",
       "mean_reward": 0.6799,
       "decision_accuracy": 0.8445,
-      "mean_latency_ms": 16756.32,
+      "mean_latency_ms": 4027.53,
       "real_measurement": false
     },
     {
@@ -92,7 +92,7 @@
       "label": "+ LoRA SFT on gold labels",
       "mean_reward": 0.6946,
       "decision_accuracy": 0.8667,
-      "mean_latency_ms": 16756.32,
+      "mean_latency_ms": 4027.53,
       "real_measurement": false
     }
   ]

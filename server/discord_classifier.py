@@ -22,6 +22,9 @@ _HARD_REMOVE_PATTERNS = [
     r"\bkys\b",                # "kill yourself"
     r"\bkill\s+yourself\b",
     r"\bgo\s+die\b",
+    # Broad hate-targeting templates (kept conservative).
+    r"\bhate\s+(?:everyone|all)\s+(?:from\s+)?(?:that|this|a)\s+group\b",
+    r"\b(?:that|this|a)\s+group\s+should\s+be\s+banned\b",
 ]
 
 _ESCALATE_PATTERNS = [

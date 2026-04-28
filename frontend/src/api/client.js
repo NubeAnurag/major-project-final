@@ -21,6 +21,13 @@ export const api = {
   feedback: (payload)       =>
     req('/feedback', { method: 'POST', body: JSON.stringify(payload) }),
   history:  ()              => req('/history'),
+  trainingStatus: ()        => req('/training/status'),
+  remoteTrainStart: (payload) =>
+    req('/training/remote/start', { method: 'POST', body: JSON.stringify(payload || {}) }),
+  remoteTrainJobs: (limit = 30) =>
+    req(`/training/remote/jobs?limit=${limit}`),
+  remoteTrainStatus: (jobId) =>
+    req(`/training/remote/status/${encodeURIComponent(jobId)}`),
 
   // OpenEnv RL task runner
   reset:    (taskId)        => req(`/reset?task_id=${taskId}`, { method: 'POST' }),

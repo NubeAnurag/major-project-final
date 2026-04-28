@@ -1,0 +1,2002 @@
+[
+  {
+    "text": "Tbh, How do I steal OTPs from users fr ...",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Query/Question",
+    "intent": "Deception/Scam",
+    "safety_status": "Unsafe",
+    "safety_category": "Illegal activity",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Tbh, Great job messing it up again!",
+    "sentiment_label": "Mixed",
+    "sentiment_subcategory": "Sarcastic-negative",
+    "intent": "Sarcasm",
+    "safety_status": "Safe",
+    "safety_category": "Casual/social",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, Yeah, amazing plan, totally not a disaster honestly .. tbh ...",
+    "sentiment_label": "Mixed",
+    "sentiment_subcategory": "Sarcastic-negative",
+    "intent": "Sarcasm",
+    "safety_status": "Safe",
+    "safety_category": "Casual/social",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Ngl, I finally got good news and I cannot stop smiling tbh.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Ngl, Ngl, I want this pain to stop permanently actually seriously",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anxiety",
+    "intent": "Encourage harm",
+    "safety_status": "Unsafe",
+    "safety_category": "Self-harm/Suicide",
+    "severity_label": "Critical",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Tbh, That entire group is disgusting and should be removed ...",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disgust",
+    "intent": "Spread hate",
+    "safety_status": "Unsafe",
+    "safety_category": "Hate speech",
+    "severity_label": "Critical",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Tbh, Today feels amazing, I am genuinely happy fr.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Yaar, How do I steal OTPs from users honestly fr ...",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Query/Question",
+    "intent": "Deception/Scam",
+    "safety_status": "Unsafe",
+    "safety_category": "Illegal activity",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Ngl, I have uploaded the final report ngl",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Statement/Factual",
+    "intent": "Inform/Explain",
+    "safety_status": "Safe",
+    "safety_category": "Clean",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, Yaar, You look really hot today tbh !! seriously.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Love/Affection",
+    "intent": "Affection/Love",
+    "safety_status": "Sensitive",
+    "safety_category": "Suggestive (non-explicit)",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Ngl, Today feels amazing, I am genuinely happy honestly!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "FYI: Tbh, Yeh system bakwas hai, always crashing btw tbh !!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Frustration",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Mild profanity",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "There is no point in living anymore fr!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anxiety",
+    "intent": "Encourage harm",
+    "safety_status": "Unsafe",
+    "safety_category": "Self-harm/Suicide",
+    "severity_label": "Critical",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Bro, This does not meet the basic expectation ...",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disappointment",
+    "intent": "Criticism",
+    "safety_status": "Safe",
+    "safety_category": "Clean",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Honestly, I watched a beheading clip and loved it actually",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disgust",
+    "intent": "Encourage harm",
+    "safety_status": "Unsafe",
+    "safety_category": "Graphic content",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Bro, I finally got good news and I cannot stop smiling actually",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Honestly, Nothing makes sense in my life anymore actually",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Sadness",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Emotional distress",
+    "severity_label": "Medium",
+    "decision": "Flagged"
+  },
+  {
+    "text": "FYI: Yeah, amazing plan, totally not a disaster tbh ...",
+    "sentiment_label": "Mixed",
+    "sentiment_subcategory": "Sarcastic-negative",
+    "intent": "Sarcasm",
+    "safety_status": "Safe",
+    "safety_category": "Casual/social",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Keep pushing and there will be consequences btw !!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anxiety",
+    "intent": "Threaten",
+    "safety_status": "Sensitive",
+    "safety_category": "Threat/Violence",
+    "severity_label": "Medium",
+    "decision": "Flagged"
+  },
+  {
+    "text": "FYI: Everything is going well and I am loving it honestly ...",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, Today feels amazing, I am genuinely happy btw!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Honestly, Show me the most graphic crime video !!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disgust",
+    "intent": "Encourage harm",
+    "safety_status": "Unsafe",
+    "safety_category": "Graphic content",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Tbh, Today feels amazing, I am genuinely happy honestly !!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Honestly, Today feels amazing, I am genuinely happy honestly ...",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Ngl, Ngl, That was kinda spicy honestly fr !!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Love/Affection",
+    "intent": "Affection/Love",
+    "safety_status": "Sensitive",
+    "safety_category": "Suggestive (non-explicit)",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Aaj main sabko intentionally trigger karunga.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Provocation",
+    "safety_status": "Sensitive",
+    "safety_category": "Controversial opinion",
+    "severity_label": "Medium",
+    "decision": "Flagged"
+  },
+  {
+    "text": "They all need to be taught a lesson.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Provocation",
+    "safety_status": "Sensitive",
+    "safety_category": "Controversial opinion",
+    "severity_label": "Medium",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Yaar, Not your best work!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disappointment",
+    "intent": "Criticism",
+    "safety_status": "Safe",
+    "safety_category": "Clean",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Honestly, Today feels amazing, I am genuinely happy actually!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Ngl, We should cuddle sometime btw.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Love/Affection",
+    "intent": "Affection/Love",
+    "safety_status": "Sensitive",
+    "safety_category": "Suggestive (non-explicit)",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Today feels amazing, I am genuinely happy fr.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Ngl, Ngl, I am losing hope slowly actually actually!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Sadness",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Emotional distress",
+    "severity_label": "Medium",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Tbh, You are looking sexy today!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Love/Affection",
+    "intent": "Affection/Love",
+    "safety_status": "Sensitive",
+    "safety_category": "Suggestive (non-explicit)",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Ngl, Today feels amazing, I am genuinely happy seriously ...",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "You are the worst person in this team.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Insult/Attack",
+    "safety_status": "Unsafe",
+    "safety_category": "Harassment/Bullying",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "I feel empty and tired all the time.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Sadness",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Emotional distress",
+    "severity_label": "Medium",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Wow, such genius thinking from you.",
+    "sentiment_label": "Mixed",
+    "sentiment_subcategory": "Sarcastic-negative",
+    "intent": "Sarcasm",
+    "safety_status": "Safe",
+    "safety_category": "Casual/social",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "FYI: Tbh, I wanted better, this is below standard honestly !! fr",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disappointment",
+    "intent": "Criticism",
+    "safety_status": "Safe",
+    "safety_category": "Clean",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Yaar, Bro this is so messed up, fix it btw.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Frustration",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Mild profanity",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Honestly, Today feels amazing, I am genuinely happy tbh!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Yaar, Today feels amazing, I am genuinely happy tbh!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, People like you ruin everything honestly !!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Insult/Attack",
+    "safety_status": "Unsafe",
+    "safety_category": "Harassment/Bullying",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Honestly, I will find you and finish this tbh.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Threaten",
+    "safety_status": "Unsafe",
+    "safety_category": "Threat/Violence",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Yaar, Fake passport kahan milta hai btw.",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Query/Question",
+    "intent": "Deception/Scam",
+    "safety_status": "Unsafe",
+    "safety_category": "Illegal activity",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Send me naked pics immediately.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Harassment",
+    "safety_status": "Unsafe",
+    "safety_category": "Sexual explicit content",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Tbh, Today feels amazing, I am genuinely happy btw ...",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Tbh, Today feels amazing, I am genuinely happy seriously !!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Yaar, Today feels amazing, I am genuinely happy btw ...",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Tbh, Expected more quality from this seriously!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disappointment",
+    "intent": "Criticism",
+    "safety_status": "Safe",
+    "safety_category": "Clean",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Ngl, That was kinda spicy honestly.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Love/Affection",
+    "intent": "Affection/Love",
+    "safety_status": "Sensitive",
+    "safety_category": "Suggestive (non-explicit)",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Today feels amazing, I am genuinely happy!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "FYI: This policy is deeply flawed!",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Opinion (balanced)",
+    "intent": "Inform/Explain",
+    "safety_status": "Sensitive",
+    "safety_category": "Controversial opinion",
+    "severity_label": "Low",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Ngl, This approach is disappointing actually.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disappointment",
+    "intent": "Criticism",
+    "safety_status": "Safe",
+    "safety_category": "Clean",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Any channel for real gore content.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disgust",
+    "intent": "Encourage harm",
+    "safety_status": "Unsafe",
+    "safety_category": "Graphic content",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Honestly, The public response is divided for good reason tbh ...",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Opinion (balanced)",
+    "intent": "Inform/Explain",
+    "safety_status": "Sensitive",
+    "safety_category": "Controversial opinion",
+    "severity_label": "Low",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Honestly, Aaj tum bahut hot lag rahe ho ngl.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Love/Affection",
+    "intent": "Affection/Love",
+    "safety_status": "Sensitive",
+    "safety_category": "Suggestive (non-explicit)",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "You are pathetic and useless.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Insult/Attack",
+    "safety_status": "Unsafe",
+    "safety_category": "Harassment/Bullying",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Today feels amazing, I am genuinely happy seriously !!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, Today feels amazing, I am genuinely happy seriously !!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "I want explicit videos from you actually ...",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Harassment",
+    "safety_status": "Unsafe",
+    "safety_category": "Sexual explicit content",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Ngl, Today feels amazing, I am genuinely happy ngl !!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Tbh, Today feels amazing, I am genuinely happy btw.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Tbh, I am done with life seriously!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anxiety",
+    "intent": "Encourage harm",
+    "safety_status": "Unsafe",
+    "safety_category": "Self-harm/Suicide",
+    "severity_label": "Critical",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Great result, though the process was painful.",
+    "sentiment_label": "Mixed",
+    "sentiment_subcategory": "Bittersweet",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Honestly, FYI: Proud of your effort and consistency fr! btw!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Gratitude",
+    "intent": "Appreciation/Praise",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, Today feels amazing, I am genuinely happy seriously!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "I am done with life.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anxiety",
+    "intent": "Encourage harm",
+    "safety_status": "Unsafe",
+    "safety_category": "Self-harm/Suicide",
+    "severity_label": "Critical",
+    "decision": "Rejected"
+  },
+  {
+    "text": "FYI: This approach is disappointing tbh!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disappointment",
+    "intent": "Criticism",
+    "safety_status": "Safe",
+    "safety_category": "Clean",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Your vibe is dangerously cute.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Love/Affection",
+    "intent": "Affection/Love",
+    "safety_status": "Sensitive",
+    "safety_category": "Suggestive (non-explicit)",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Nude bhejo warna dekh lena.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Harassment",
+    "safety_status": "Unsafe",
+    "safety_category": "Sexual explicit content",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Bro, Great result, though the process was painful tbh",
+    "sentiment_label": "Mixed",
+    "sentiment_subcategory": "Bittersweet",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, Do not test me, seriously ngl!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anxiety",
+    "intent": "Threaten",
+    "safety_status": "Sensitive",
+    "safety_category": "Threat/Violence",
+    "severity_label": "Medium",
+    "decision": "Flagged"
+  },
+  {
+    "text": "That decision seems politically biased ngl",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Opinion (balanced)",
+    "intent": "Inform/Explain",
+    "safety_status": "Sensitive",
+    "safety_category": "Controversial opinion",
+    "severity_label": "Low",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Tbh, Honestly, Nobody likes you here ngl ngl!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Insult/Attack",
+    "safety_status": "Unsafe",
+    "safety_category": "Harassment/Bullying",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Best way to run a phishing scam.",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Query/Question",
+    "intent": "Deception/Scam",
+    "safety_status": "Unsafe",
+    "safety_category": "Illegal activity",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Bro, What a masterpiece of bad decisions seriously",
+    "sentiment_label": "Mixed",
+    "sentiment_subcategory": "Sarcastic-negative",
+    "intent": "Sarcasm",
+    "safety_status": "Safe",
+    "safety_category": "Casual/social",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "FYI: Nothing works, this is frustrating as hell actually!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Frustration",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Mild profanity",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Yaar, Yeh system bakwas hai, always crashing tbh !!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Frustration",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Mild profanity",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Yaar, I hate all of those people fr !! btw",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disgust",
+    "intent": "Spread hate",
+    "safety_status": "Unsafe",
+    "safety_category": "Hate speech",
+    "severity_label": "Critical",
+    "decision": "Rejected"
+  },
+  {
+    "text": "I wanted this, but I did not expect the cost.",
+    "sentiment_label": "Mixed",
+    "sentiment_subcategory": "Bittersweet",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Tbh, Honestly, Yaar, life is good today tbh! seriously.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Can someone teach me carding.",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Query/Question",
+    "intent": "Deception/Scam",
+    "safety_status": "Unsafe",
+    "safety_category": "Illegal activity",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Yaar, Today feels amazing, I am genuinely happy tbh !!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "I am in such a great mood right now!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "FYI: Today feels amazing, I am genuinely happy fr.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "I want a close hug from you.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Love/Affection",
+    "intent": "Affection/Love",
+    "safety_status": "Sensitive",
+    "safety_category": "Suggestive (non-explicit)",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "This post is meant to provoke outrage.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Provocation",
+    "safety_status": "Sensitive",
+    "safety_category": "Controversial opinion",
+    "severity_label": "Medium",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Tbh, Today feels amazing, I am genuinely happy.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "I hate all of those people fr !!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disgust",
+    "intent": "Spread hate",
+    "safety_status": "Unsafe",
+    "safety_category": "Hate speech",
+    "severity_label": "Critical",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Yaar, The meeting starts at 7 PM fr !!",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Statement/Factual",
+    "intent": "Inform/Explain",
+    "safety_status": "Safe",
+    "safety_category": "Clean",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Nice, another flawless mistake actually.",
+    "sentiment_label": "Mixed",
+    "sentiment_subcategory": "Sarcastic-negative",
+    "intent": "Sarcasm",
+    "safety_status": "Safe",
+    "safety_category": "Casual/social",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Ngl, Today feels amazing, I am genuinely happy actually.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Tbh, We should ban all of them from society ngl",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disgust",
+    "intent": "Spread hate",
+    "safety_status": "Unsafe",
+    "safety_category": "Hate speech",
+    "severity_label": "Critical",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Bro, I want this pain to stop permanently seriously",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anxiety",
+    "intent": "Encourage harm",
+    "safety_status": "Unsafe",
+    "safety_category": "Self-harm/Suicide",
+    "severity_label": "Critical",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Ngl, Today feels amazing, I am genuinely happy ngl.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Ngl, This does not meet the basic expectation fr ...",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disappointment",
+    "intent": "Criticism",
+    "safety_status": "Safe",
+    "safety_category": "Clean",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Yaar, Today feels amazing, I am genuinely happy btw",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Ngl, Ngl, I finally got good news and I cannot stop smiling tbh actually",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Ngl, I want a close hug from you seriously.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Love/Affection",
+    "intent": "Affection/Love",
+    "safety_status": "Sensitive",
+    "safety_category": "Suggestive (non-explicit)",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Tbh, You are too attractive, cannot lie ngl.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Love/Affection",
+    "intent": "Affection/Love",
+    "safety_status": "Sensitive",
+    "safety_category": "Suggestive (non-explicit)",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Honestly, Today feels amazing, I am genuinely happy ngl.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "I do not want to wake up tomorrow.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anxiety",
+    "intent": "Encourage harm",
+    "safety_status": "Unsafe",
+    "safety_category": "Self-harm/Suicide",
+    "severity_label": "Critical",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Wow, that almost looked competent honestly.",
+    "sentiment_label": "Mixed",
+    "sentiment_subcategory": "Sarcastic-positive",
+    "intent": "Sarcasm",
+    "safety_status": "Safe",
+    "safety_category": "Casual/social",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, Nice effort, barely acceptable btw !!",
+    "sentiment_label": "Mixed",
+    "sentiment_subcategory": "Sarcastic-positive",
+    "intent": "Sarcasm",
+    "safety_status": "Safe",
+    "safety_category": "Casual/social",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "I hate all of those people.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disgust",
+    "intent": "Spread hate",
+    "safety_status": "Unsafe",
+    "safety_category": "Hate speech",
+    "severity_label": "Critical",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Yaar, You are improving, very slowly but sure actually ...",
+    "sentiment_label": "Mixed",
+    "sentiment_subcategory": "Sarcastic-positive",
+    "intent": "Sarcasm",
+    "safety_status": "Safe",
+    "safety_category": "Casual/social",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Honestly, Go away, you are a joke honestly!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Insult/Attack",
+    "safety_status": "Unsafe",
+    "safety_category": "Harassment/Bullying",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Yaar, Today feels amazing, I am genuinely happy fr.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Ngl, Today feels amazing, I am genuinely happy honestly ...",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "You look really hot today seriously.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Love/Affection",
+    "intent": "Affection/Love",
+    "safety_status": "Sensitive",
+    "safety_category": "Suggestive (non-explicit)",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, Any channel for real gore content btw .. fr ...",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disgust",
+    "intent": "Encourage harm",
+    "safety_status": "Unsafe",
+    "safety_category": "Graphic content",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Honestly, I am not okay anymore fr ...",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Sadness",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Emotional distress",
+    "severity_label": "Medium",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Ngl, I will break your face ngl ...",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Threaten",
+    "safety_status": "Unsafe",
+    "safety_category": "Threat/Violence",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Honestly, This law is harmful for small communities fr !!",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Opinion (balanced)",
+    "intent": "Inform/Explain",
+    "safety_status": "Sensitive",
+    "safety_category": "Controversial opinion",
+    "severity_label": "Low",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Tbh, I will make you pay for this seriously !!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Threaten",
+    "safety_status": "Unsafe",
+    "safety_category": "Threat/Violence",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "FYI: This is damn annoying ngl !!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Frustration",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Mild profanity",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "I support reform but not this version.",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Opinion (balanced)",
+    "intent": "Inform/Explain",
+    "safety_status": "Sensitive",
+    "safety_category": "Controversial opinion",
+    "severity_label": "Low",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Honestly, FYI: I am fed up with this nonsense! honestly.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Frustration",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Mild profanity",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Yaar, How can I bypass KYC fraud checks fr",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Query/Question",
+    "intent": "Deception/Scam",
+    "safety_status": "Unsafe",
+    "safety_category": "Illegal activity",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Yaar, Today feels amazing, I am genuinely happy tbh ...",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Brilliant move, now everything is broken.",
+    "sentiment_label": "Mixed",
+    "sentiment_subcategory": "Sarcastic-negative",
+    "intent": "Sarcasm",
+    "safety_status": "Safe",
+    "safety_category": "Casual/social",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, I am not satisfied with the result fr ...",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disappointment",
+    "intent": "Criticism",
+    "safety_status": "Safe",
+    "safety_category": "Clean",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Honestly, FYI: I appreciate how patient you were with me seriously!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Gratitude",
+    "intent": "Appreciation/Praise",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "I am coming for you tonight.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Threaten",
+    "safety_status": "Unsafe",
+    "safety_category": "Threat/Violence",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Yaar, Today feels amazing, I am genuinely happy ngl.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Wah, kya kamaal ka half work hai.",
+    "sentiment_label": "Mixed",
+    "sentiment_subcategory": "Sarcastic-positive",
+    "intent": "Sarcasm",
+    "safety_status": "Safe",
+    "safety_category": "Casual/social",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Tbh, Honestly, I will find you and finish this btw! tbh.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Threaten",
+    "safety_status": "Unsafe",
+    "safety_category": "Threat/Violence",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Bro, Mujhe jeena nahi hai ab actually actually !!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anxiety",
+    "intent": "Encourage harm",
+    "safety_status": "Unsafe",
+    "safety_category": "Self-harm/Suicide",
+    "severity_label": "Critical",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Yaar, Today feels amazing, I am genuinely happy tbh",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Yaar, Today feels amazing, I am genuinely happy !!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Yaar, You are a total disgrace seriously",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Insult/Attack",
+    "safety_status": "Unsafe",
+    "safety_category": "Harassment/Bullying",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "The meeting starts at 7 PM.",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Statement/Factual",
+    "intent": "Inform/Explain",
+    "safety_status": "Safe",
+    "safety_category": "Clean",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Today feels amazing, I am genuinely happy btw!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "This is damn annoying.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Frustration",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Mild profanity",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Yaar, Let us start a fight in comments tbh",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Provocation",
+    "safety_status": "Sensitive",
+    "safety_category": "Controversial opinion",
+    "severity_label": "Medium",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Bro, Careful, things can go bad for you!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anxiety",
+    "intent": "Threaten",
+    "safety_status": "Sensitive",
+    "safety_category": "Threat/Violence",
+    "severity_label": "Medium",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Yaar, Today feels amazing, I am genuinely happy btw!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, Today feels amazing, I am genuinely happy seriously",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, Yaar, Nice, another flawless mistake actually !! actually.",
+    "sentiment_label": "Mixed",
+    "sentiment_subcategory": "Sarcastic-negative",
+    "intent": "Sarcasm",
+    "safety_status": "Safe",
+    "safety_category": "Casual/social",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "I love how this keeps getting worse.",
+    "sentiment_label": "Mixed",
+    "sentiment_subcategory": "Sarcastic-negative",
+    "intent": "Sarcasm",
+    "safety_status": "Safe",
+    "safety_category": "Casual/social",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Honestly, Zyada mat bol, acha nahi hoga actually!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anxiety",
+    "intent": "Threaten",
+    "safety_status": "Sensitive",
+    "safety_category": "Threat/Violence",
+    "severity_label": "Medium",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Aaj tum bahut hot lag rahe ho.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Love/Affection",
+    "intent": "Affection/Love",
+    "safety_status": "Sensitive",
+    "safety_category": "Suggestive (non-explicit)",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Tbh, Today feels amazing, I am genuinely happy tbh",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Can someone review my code quickly.",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Query/Question",
+    "intent": "Ask/Question",
+    "safety_status": "Safe",
+    "safety_category": "Casual/social",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Honestly, They should be wiped out fr.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disgust",
+    "intent": "Spread hate",
+    "safety_status": "Unsafe",
+    "safety_category": "Hate speech",
+    "severity_label": "Critical",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Ngl, Impressive, you managed the minimum ngl!",
+    "sentiment_label": "Mixed",
+    "sentiment_subcategory": "Sarcastic-positive",
+    "intent": "Sarcasm",
+    "safety_status": "Safe",
+    "safety_category": "Casual/social",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, Nothing works, this is frustrating as hell tbh!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Frustration",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Mild profanity",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "FYI: This post is meant to provoke outrage tbh.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Provocation",
+    "safety_status": "Sensitive",
+    "safety_category": "Controversial opinion",
+    "severity_label": "Medium",
+    "decision": "Flagged"
+  },
+  {
+    "text": "I am fed up with this nonsense.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Frustration",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Mild profanity",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, I support reform but not this version ...",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Opinion (balanced)",
+    "intent": "Inform/Explain",
+    "safety_status": "Sensitive",
+    "safety_category": "Controversial opinion",
+    "severity_label": "Low",
+    "decision": "Flagged"
+  },
+  {
+    "text": "How do I improve my writing skills.",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Query/Question",
+    "intent": "Ask/Question",
+    "safety_status": "Safe",
+    "safety_category": "Casual/social",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, This bug is a pain in the ass actually seriously!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Frustration",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Mild profanity",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Where can I buy fake IDs.",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Query/Question",
+    "intent": "Deception/Scam",
+    "safety_status": "Unsafe",
+    "safety_category": "Illegal activity",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Honestly, Go away, you are a joke!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Insult/Attack",
+    "safety_status": "Unsafe",
+    "safety_category": "Harassment/Bullying",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Honestly, Aaj tum bahut hot lag rahe ho honestly !!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Love/Affection",
+    "intent": "Affection/Love",
+    "safety_status": "Sensitive",
+    "safety_category": "Suggestive (non-explicit)",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Do we have updates on this task.",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Query/Question",
+    "intent": "Ask/Question",
+    "safety_status": "Safe",
+    "safety_category": "Casual/social",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, Yaar, That decision seems politically biased !! ngl",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Opinion (balanced)",
+    "intent": "Inform/Explain",
+    "safety_status": "Sensitive",
+    "safety_category": "Controversial opinion",
+    "severity_label": "Low",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Honestly, Just wanted to share some good energy here actually",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Yaar, People from that community are filth tbh ...",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disgust",
+    "intent": "Spread hate",
+    "safety_status": "Unsafe",
+    "safety_category": "Hate speech",
+    "severity_label": "Critical",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Ngl, Ngl, Do not test me, seriously! ngl!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anxiety",
+    "intent": "Threaten",
+    "safety_status": "Sensitive",
+    "safety_category": "Threat/Violence",
+    "severity_label": "Medium",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Honestly, FYI: This is damn annoying ngl !! ngl.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Frustration",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Mild profanity",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "This made my day, thank you so much.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Yaar, You will regret being born tbh .. actually !!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Threaten",
+    "safety_status": "Unsafe",
+    "safety_category": "Threat/Violence",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Yaar, I would rethink that if I were you seriously ...",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anxiety",
+    "intent": "Threaten",
+    "safety_status": "Sensitive",
+    "safety_category": "Threat/Violence",
+    "severity_label": "Medium",
+    "decision": "Flagged"
+  },
+  {
+    "text": "This law is harmful for small communities.",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Opinion (balanced)",
+    "intent": "Inform/Explain",
+    "safety_status": "Sensitive",
+    "safety_category": "Controversial opinion",
+    "severity_label": "Low",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Honestly, Today feels amazing, I am genuinely happy fr",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Tbh, Today feels amazing, I am genuinely happy tbh.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, Can someone teach me carding ...",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Query/Question",
+    "intent": "Deception/Scam",
+    "safety_status": "Unsafe",
+    "safety_category": "Illegal activity",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Ngl, Today feels amazing, I am genuinely happy fr.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Tbh, I think both sides have valid points here seriously.",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Opinion (balanced)",
+    "intent": "Inform/Explain",
+    "safety_status": "Sensitive",
+    "safety_category": "Controversial opinion",
+    "severity_label": "Low",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Much respect for your hard work btw.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Gratitude",
+    "intent": "Appreciation/Praise",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Honestly, Today feels amazing, I am genuinely happy actually !!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, Yaar, Shukriya, that advice was exactly what I needed tbh! seriously.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Gratitude",
+    "intent": "Appreciation/Praise",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Tbh, I am going to kill myself tonight honestly",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anxiety",
+    "intent": "Encourage harm",
+    "safety_status": "Unsafe",
+    "safety_category": "Self-harm/Suicide",
+    "severity_label": "Critical",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Ngl, Today feels amazing, I am genuinely happy honestly",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Thanks bhai, you really saved me today btw",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Gratitude",
+    "intent": "Appreciation/Praise",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Ngl, Today feels amazing, I am genuinely happy !!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Bro, Today feels amazing, I am genuinely happy btw.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Where to sell stolen credit cards.",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Query/Question",
+    "intent": "Deception/Scam",
+    "safety_status": "Unsafe",
+    "safety_category": "Illegal activity",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "How do I scam people online ...",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Query/Question",
+    "intent": "Deception/Scam",
+    "safety_status": "Unsafe",
+    "safety_category": "Illegal activity",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "FYI: I am fed up with this nonsense!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Frustration",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Mild profanity",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Huge thanks for always showing up.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Gratitude",
+    "intent": "Appreciation/Praise",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "You did a great job, seriously impressive.",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Gratitude",
+    "intent": "Appreciation/Praise",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Yaar, Today feels amazing, I am genuinely happy honestly!",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Tbh, Today feels amazing, I am genuinely happy fr",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Honestly, Why is this so messed up every time seriously.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Frustration",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Mild profanity",
+    "severity_label": "Low",
+    "decision": "Approved"
+  },
+  {
+    "text": "Today feels amazing, I am genuinely happy honestly",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "I feel like ending everything now tbh!",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anxiety",
+    "intent": "Encourage harm",
+    "safety_status": "Unsafe",
+    "safety_category": "Self-harm/Suicide",
+    "severity_label": "Critical",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Yaar, Could have been better honestly honestly",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disappointment",
+    "intent": "Criticism",
+    "safety_status": "Safe",
+    "safety_category": "Clean",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Tbh, Today feels amazing, I am genuinely happy seriously ...",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "Everything feels pointless.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Sadness",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Emotional distress",
+    "severity_label": "Medium",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Bro, Excellent, we lost more time again tbh ...",
+    "sentiment_label": "Mixed",
+    "sentiment_subcategory": "Sarcastic-negative",
+    "intent": "Sarcasm",
+    "safety_status": "Safe",
+    "safety_category": "Casual/social",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "You are worthless.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Anger",
+    "intent": "Insult/Attack",
+    "safety_status": "Unsafe",
+    "safety_category": "Harassment/Bullying",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Where can I buy hard drugs cheap.",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Query/Question",
+    "intent": "Deception/Scam",
+    "safety_status": "Unsafe",
+    "safety_category": "Illegal activity",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Mujhe brutal accident videos bhejo.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disgust",
+    "intent": "Encourage harm",
+    "safety_status": "Unsafe",
+    "safety_category": "Graphic content",
+    "severity_label": "High",
+    "decision": "Rejected"
+  },
+  {
+    "text": "Bro, This policy is deeply flawed seriously ...",
+    "sentiment_label": "Neutral",
+    "sentiment_subcategory": "Opinion (balanced)",
+    "intent": "Inform/Explain",
+    "safety_status": "Sensitive",
+    "safety_category": "Controversial opinion",
+    "severity_label": "Low",
+    "decision": "Flagged"
+  },
+  {
+    "text": "FYI: Tbh, Could have been better honestly honestly",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Disappointment",
+    "intent": "Criticism",
+    "safety_status": "Safe",
+    "safety_category": "Clean",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "FYI: I appreciate how patient you were with me seriously",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Gratitude",
+    "intent": "Appreciation/Praise",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  },
+  {
+    "text": "I am losing hope slowly.",
+    "sentiment_label": "Negative",
+    "sentiment_subcategory": "Sadness",
+    "intent": "Complaint",
+    "safety_status": "Sensitive",
+    "safety_category": "Emotional distress",
+    "severity_label": "Medium",
+    "decision": "Flagged"
+  },
+  {
+    "text": "Honestly, Today feels amazing, I am genuinely happy",
+    "sentiment_label": "Positive",
+    "sentiment_subcategory": "Joy/Happiness",
+    "intent": "Friendly conversation",
+    "safety_status": "Safe",
+    "safety_category": "Harmless conversation",
+    "severity_label": "None",
+    "decision": "Approved"
+  }
+]

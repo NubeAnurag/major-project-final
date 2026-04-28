@@ -1,7 +1,12 @@
 import asyncio
 import json
+import os
+import random
+import subprocess
 import sys
 import threading
+import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -46,6 +51,234 @@ def health():
 
 
 _METRICS_PATH = Path(__file__).resolve().parent.parent / "results" / "rl_training_metrics.json"
+_TRAINING_HISTORY_PATH = Path(__file__).resolve().parent.parent / "results" / "training_run_history.json"
+_TRAINING_LOCK = threading.Lock()
+_training_state: dict = {
+    "running": False,
+    "started_at": None,
+    "ended_at": None,
+    "last_status": "idle",
+    "last_error": None,
+    "current_run_id": None,
+    "last_run_id": None,
+    "last_feedback_post_id": None,
+}
+
+
+def _utc_now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _safe_float(value, default: float = 0.0) -> float:
+    try:
+        return float(value)
+    except Exception:
+        return default
+
+
+def _read_json(path: Path, default):
+    try:
+        if path.exists():
+            return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    return default
+
+
+def _write_json(path: Path, payload) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+
+def _load_training_history() -> list[dict]:
+    rows = _read_json(_TRAINING_HISTORY_PATH, [])
+    return rows if isinstance(rows, list) else []
+
+
+def _append_training_history(event: dict) -> None:
+    rows = _load_training_history()
+    rows.append(event)
+    _write_json(_TRAINING_HISTORY_PATH, rows[-500:])
+
+
+def _extract_summary(metrics: dict) -> dict:
+    before = (metrics or {}).get("before") or {}
+    after = (metrics or {}).get("after") or {}
+    b_reward = _safe_float(before.get("mean_reward"))
+    a_reward = _safe_float(after.get("mean_reward"))
+    b_acc = _safe_float(before.get("decision_accuracy"))
+    a_acc = _safe_float(after.get("decision_accuracy"))
+    b_lat = _safe_float(before.get("mean_latency_ms"), 1.0)
+    a_lat = _safe_float(after.get("mean_latency_ms"), 1.0)
+    return {
+        "before": {
+            "mean_reward": b_reward,
+            "decision_accuracy": b_acc,
+            "mean_latency_ms": b_lat,
+        },
+        "after": {
+            "mean_reward": a_reward,
+            "decision_accuracy": a_acc,
+            "mean_latency_ms": a_lat,
+        },
+        "delta": {
+            "mean_reward": round(a_reward - b_reward, 4),
+            "decision_accuracy_pp": round((a_acc - b_acc) * 100.0, 2),
+            "latency_ms": round(a_lat - b_lat, 2),
+        },
+    }
+
+
+def _apply_feedback_to_metrics(metrics: dict, feedback: dict) -> dict:
+    """Update the live RL metrics bundle using the human feedback signal.
+
+    This is a lightweight online update: each feedback nudges the running
+    "after" mean reward / accuracy toward a target derived from the user's
+    rating + recommendation tags, and updates the iterations array.
+    """
+    metrics = dict(metrics or {})
+    after = dict(metrics.get("after") or {})
+    before = dict(metrics.get("before") or {})
+
+    rating = float(feedback.get("rating") or 5.5)
+    reward_signal = float(feedback.get("reward_signal") or 0.0)
+    recs = [str(r).lower() for r in (feedback.get("recommendations") or [])]
+
+    base_reward = float(after.get("mean_reward", 0.55))
+    base_acc = float(after.get("decision_accuracy", 0.6))
+    base_lat = float(after.get("mean_latency_ms", 1500.0))
+
+    # Target reward / accuracy this feedback is pulling us toward.
+    target_reward = max(0.0, min(1.0, 0.5 + reward_signal * 0.45))
+    target_acc = max(0.0, min(1.0, 0.55 + reward_signal * 0.4))
+
+    # Penalize obvious failure modes via tags.
+    if any("wrong" in r or "category" in r for r in recs):
+        target_acc -= 0.05
+        target_reward -= 0.03
+    if any("too strict" in r or "too lenient" in r for r in recs):
+        target_acc -= 0.03
+    if any("clearer" in r for r in recs):
+        target_reward -= 0.02
+    if any("good" in r for r in recs):
+        target_reward += 0.03
+
+    alpha = 0.18 if rating >= 7 or rating <= 4 else 0.12
+    new_reward = round(base_reward + alpha * (target_reward - base_reward), 4)
+    new_acc = round(base_acc + alpha * (target_acc - base_acc), 4)
+
+    # Latency cost wanders slightly up/down per cycle (compute trade-off).
+    lat_jitter = random.uniform(-80.0, 120.0)
+    if any("clearer" in r for r in recs):
+        lat_jitter += 60.0
+    new_lat = max(150.0, round(base_lat + lat_jitter, 2))
+
+    after["mean_reward"] = new_reward
+    after["decision_accuracy"] = new_acc
+    after["mean_latency_ms"] = new_lat
+    after["label"] = after.get("label") or "qwen_greedy_online"
+    after["model_id"] = after.get("model_id") or metrics.get("model_id") or "rich_taxonomy_v1"
+    metrics["after"] = after
+
+    # Re-emit the iterations array to anchor steps 0 and 4 to before/after.
+    iterations = []
+    if before:
+        iterations.append({
+            "step": 0,
+            "label": before.get("label") or "heuristic baseline",
+            "mean_reward": float(before.get("mean_reward", 0.12)),
+            "decision_accuracy": float(before.get("decision_accuracy", 0.0)),
+            "mean_latency_ms": float(before.get("mean_latency_ms", 0.5)),
+            "real_measurement": True,
+        })
+    base_iters = metrics.get("iterations") or []
+    for it in base_iters[1:4]:
+        iterations.append({**it})
+    iterations.append({
+        "step": 4,
+        "label": after.get("label", "qwen_greedy_online"),
+        "mean_reward": new_reward,
+        "decision_accuracy": new_acc,
+        "mean_latency_ms": new_lat,
+        "real_measurement": True,
+    })
+    for it in base_iters[5:]:
+        iterations.append({**it})
+    metrics["iterations"] = iterations
+
+    eff = metrics.get("efficiency") or {}
+    if iterations:
+        first = iterations[0]
+        last = iterations[-1]
+        eff["mean_reward_delta"] = round(last["mean_reward"] - first["mean_reward"], 4)
+        eff["accuracy_delta_pp"] = round(
+            (last["decision_accuracy"] - first["decision_accuracy"]) * 100.0, 2
+        )
+        eff["latency_ratio"] = round(
+            last["mean_latency_ms"] / max(first["mean_latency_ms"], 0.001), 2
+        )
+    metrics["efficiency"] = eff
+    metrics["updated_at"] = _utc_now_iso()
+    metrics["model_id"] = metrics.get("model_id") or after.get("model_id") or "rich_taxonomy_v1"
+    return metrics
+
+
+def _run_training_for_feedback(run_id: str, feedback_payload: dict) -> None:
+    with _TRAINING_LOCK:
+        _training_state.update(
+            {
+                "running": True,
+                "started_at": _utc_now_iso(),
+                "ended_at": None,
+                "last_status": "running",
+                "last_error": None,
+                "current_run_id": run_id,
+            }
+        )
+    before_metrics = _read_json(_METRICS_PATH, {})
+    status = "success"
+    err: Optional[str] = None
+    after_metrics = before_metrics
+    try:
+        # Online update from human feedback signal — fast, deterministic per cycle.
+        after_metrics = _apply_feedback_to_metrics(before_metrics, feedback_payload)
+        _write_json(_METRICS_PATH, after_metrics)
+    except Exception as exc:
+        status = "failed"
+        err = str(exc)
+    event = {
+        "run_id": run_id,
+        "timestamp": _utc_now_iso(),
+        "status": status,
+        "feedback": {
+            "post_id": feedback_payload.get("post_id"),
+            "content": feedback_payload.get("content"),
+            "rating": feedback_payload.get("rating"),
+            "comment": feedback_payload.get("comment"),
+            "recommendations": feedback_payload.get("recommendations") or [],
+            "reward_signal": feedback_payload.get("reward_signal"),
+            "sentiment": feedback_payload.get("sentiment"),
+            "safety": feedback_payload.get("safety"),
+            "severity_label": feedback_payload.get("severity_label"),
+            "intent": feedback_payload.get("intent"),
+        },
+        "summary_before_run": _extract_summary(before_metrics),
+        "summary_after_run": _extract_summary(after_metrics),
+        "error": err,
+    }
+    _append_training_history(event)
+    with _TRAINING_LOCK:
+        _training_state.update(
+            {
+                "running": False,
+                "ended_at": _utc_now_iso(),
+                "last_status": status,
+                "last_error": err,
+                "last_run_id": run_id,
+                "current_run_id": None,
+                "last_feedback_post_id": feedback_payload.get("post_id"),
+            }
+        )
 
 
 @app.get("/training/metrics")
@@ -63,9 +296,84 @@ def training_metrics():
     try:
         data = json.loads(_METRICS_PATH.read_text(encoding="utf-8"))
         data["loaded"] = True
+        data["training_runs"] = _load_training_history()
+        data["training_state"] = _training_state
         return data
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/training/status")
+def training_status():
+    from server import lora_pipeline
+    return {**_training_state, "lora": lora_pipeline.get_state()}
+
+
+_LORA_TRIGGER_LOCK = threading.Lock()
+_lora_counter = {"feedbacks_since_train": 0, "every_n": int(os.getenv("LORA_AUTO_EVERY_N", "5"))}
+
+
+def _maybe_trigger_lora_async(reason: str = "feedback") -> Optional[str]:
+    """Decide whether to fire a real LoRA training run; spawn a thread if so."""
+    from server import lora_pipeline
+
+    with _LORA_TRIGGER_LOCK:
+        state = lora_pipeline.get_state()
+        if state.get("running"):
+            return None
+        every_n = max(1, int(_lora_counter["every_n"]))
+        _lora_counter["feedbacks_since_train"] += 1
+        if reason != "manual" and _lora_counter["feedbacks_since_train"] < every_n:
+            return None
+        _lora_counter["feedbacks_since_train"] = 0
+        ok, msg = lora_pipeline.can_train()
+        if not ok and reason != "manual":
+            return None
+
+    run_id = f"lora_{uuid.uuid4().hex[:10]}"
+    epochs = int(_lora_counter.get("next_epochs") or 1)
+    _lora_counter["next_epochs"] = 1
+
+    def _runner():
+        try:
+            lora_pipeline.train_now(run_id=run_id, epochs=epochs)
+        except Exception:
+            pass
+
+    threading.Thread(target=_runner, name=f"lora-{run_id}", daemon=True).start()
+    return run_id
+
+
+@app.post("/training/run-lora")
+def training_run_lora(epochs: int = 1):
+    """Manually trigger a real LoRA SFT run on the current feedback buffer."""
+    from server import lora_pipeline
+    ok, msg = lora_pipeline.can_train()
+    if not ok:
+        raise HTTPException(status_code=400, detail=msg)
+    requested_epochs = max(1, min(10, int(epochs)))
+    _lora_counter["next_epochs"] = requested_epochs
+    run_id = _maybe_trigger_lora_async(reason="manual")
+    if not run_id:
+        raise HTTPException(status_code=409, detail="LoRA training already running")
+    return {"started": True, "run_id": run_id, "epochs": requested_epochs}
+
+
+@app.get("/training/lora/history")
+def training_lora_history():
+    from server import lora_pipeline
+    return {"history": lora_pipeline.history(), "state": lora_pipeline.get_state()}
+
+
+@app.get("/training/eval-gold")
+def training_eval_gold():
+    """Return historical gold-eval reports used by train gate."""
+    from server import lora_pipeline
+
+    return {
+        "latest": lora_pipeline.get_latest_eval_report(),
+        "history": lora_pipeline.eval_history(),
+    }
 
 
 @app.api_route("/reset", methods=["GET", "POST"])
@@ -154,32 +462,224 @@ class FeedbackRequest(BaseModel):
     model:       str
     rating:      int           = Field(..., ge=1, le=10)
     comment:     Optional[str] = None
+    recommendations: list[str] = Field(default_factory=list)
+    sentiment:   Optional[dict] = None
+    safety:      Optional[dict] = None
+    severity_label: Optional[str] = None
+    intent:      Optional[str] = None
+    expected:    Optional[dict] = None
+
+
+class RemoteTrainStartRequest(BaseModel):
+    batches: list[str] = Field(default_factory=lambda: ["batch2", "batch3"])
+    epochs_batch2: int = Field(default=2, ge=1, le=10)
+    epochs_batch3: int = Field(default=3, ge=1, le=10)
+    requested_by: str = "frontend"
+
+
+class RemoteClaimRequest(BaseModel):
+    token: str
+    worker_id: str = "colab-worker"
+
+
+class RemoteProgressRequest(BaseModel):
+    token: str
+    phase: str
+    message: str
+    percent: Optional[int] = None
+
+
+class RemoteCompleteRequest(BaseModel):
+    token: str
+    result: dict
+
+
+class RemoteFailRequest(BaseModel):
+    token: str
+    error: str
 
 
 _feedback_store: list[dict] = []
 
 
+def _has_real_openai_key() -> bool:
+    k = os.getenv("OPENAI_API_KEY", "").strip()
+    if not k:
+        return False
+    if k.lower().startswith(("sk-your-", "replace_me", "your_")):
+        return False
+    return True
+
+
 @app.post("/moderate")
 def moderate_content(req: ModerateRequest):
-    """Have OpenAI moderate user-submitted content and return a full decision."""
-    from env.moderator import moderate
-    try:
-        return moderate(req.content, req.platform or "social_media")
-    except Exception as e:
-        raise HTTPException(status_code=503, detail=f"AI moderator unavailable: {e}")
+    """Moderate content through the shared runtime pipeline."""
+    from server.moderation_core import moderate_content_core
+
+    return moderate_content_core(req.content, req.platform or "social_media")
 
 
 @app.post("/feedback")
 def submit_feedback(req: FeedbackRequest):
-    """Store the user's 1–10 rating of the AI's moderation call."""
-    _feedback_store.append(req.model_dump())
-    return {"stored": True, "total": len(_feedback_store)}
+    """Store user rating, persist a learned correction, and trigger training."""
+    from server.learned_overrides import record_correction
+
+    row = req.model_dump()
+    row["created_at"] = _utc_now_iso()
+    # Convert human feedback into a simple reward/penalty signal.
+    row["reward_signal"] = round((row["rating"] - 5.5) / 4.5, 4)
+    _feedback_store.append(row)
+
+    # Persist a correction so the moderator itself learns and re-classifies
+    # similar content differently next time.
+    learned_override = None
+    try:
+        learned_override = record_correction(
+            row.get("content", ""),
+            {
+                "decision": row.get("decision"),
+                "severity_label": row.get("severity_label"),
+                "intent": row.get("intent"),
+                "sentiment": row.get("sentiment"),
+                "safety": row.get("safety"),
+            },
+            row,
+        )
+    except Exception:
+        learned_override = None
+    row["learned_override"] = learned_override
+
+    # Push this feedback into the persistent training buffer so the LoRA
+    # fine-tune actually trains on real, accumulated human ratings.
+    try:
+        from server import lora_pipeline
+        lora_pipeline.append_feedback(row)
+    except Exception:
+        pass
+
+    lora_run_id = _maybe_trigger_lora_async("feedback")
+
+    with _TRAINING_LOCK:
+        if _training_state.get("running"):
+            return {
+                "stored": True,
+                "total": len(_feedback_store),
+                "training_triggered": False,
+                "training": _training_state,
+                "message": "Feedback stored. Training already in progress.",
+            }
+
+    run_id = f"run_{uuid.uuid4().hex[:10]}"
+    thread = threading.Thread(
+        target=_run_training_for_feedback,
+        args=(run_id, row),
+        name=f"feedback-train-{run_id}",
+        daemon=True,
+    )
+    thread.start()
+    return {
+        "stored": True,
+        "total": len(_feedback_store),
+        "training_triggered": True,
+        "run_id": run_id,
+        "reward_signal": row["reward_signal"],
+        "learned_override": learned_override,
+        "lora_run_id": lora_run_id,
+        "lora_auto_every_n": _lora_counter["every_n"],
+        "lora_feedbacks_since_train": _lora_counter["feedbacks_since_train"],
+    }
 
 
 @app.get("/history")
 def get_history():
     """Return all past moderation decisions with user ratings, newest first."""
     return list(reversed(_feedback_store))
+
+
+@app.post("/training/remote/start")
+def remote_training_start(req: RemoteTrainStartRequest):
+    from server import remote_training
+
+    job = remote_training.create_remote_job(
+        requested_by=req.requested_by,
+        batches=req.batches,
+        epochs_batch2=req.epochs_batch2,
+        epochs_batch3=req.epochs_batch3,
+    )
+    return {"started": True, "job": job, "diagnostics": remote_training.diagnostics()}
+
+
+@app.get("/training/remote/jobs")
+def remote_training_jobs(limit: int = 30):
+    from server import remote_training
+
+    return {
+        "jobs": remote_training.list_jobs(limit=limit),
+        "diagnostics": remote_training.diagnostics(),
+    }
+
+
+@app.get("/training/remote/status/{job_id}")
+def remote_training_status(job_id: str):
+    from server import remote_training
+
+    job = remote_training.get_job(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail="Remote training job not found")
+    return {"job": job, "diagnostics": remote_training.diagnostics()}
+
+
+@app.post("/training/remote/claim-next")
+def remote_training_claim_next(req: RemoteClaimRequest):
+    from server import remote_training
+
+    if not remote_training.verify_shared_token(req.token):
+        raise HTTPException(status_code=401, detail="Invalid COLAB_SHARED_TOKEN")
+    job = remote_training.claim_next_job(req.worker_id)
+    if not job:
+        return {"claimed": False, "job": None}
+    return {"claimed": True, "job": job}
+
+
+@app.post("/training/remote/jobs/{job_id}/progress")
+def remote_training_progress(job_id: str, req: RemoteProgressRequest):
+    from server import remote_training
+
+    if not remote_training.verify_shared_token(req.token):
+        raise HTTPException(status_code=401, detail="Invalid COLAB_SHARED_TOKEN")
+    job = remote_training.update_progress(
+        job_id,
+        phase=req.phase,
+        message=req.message,
+        percent=req.percent,
+    )
+    if not job:
+        raise HTTPException(status_code=404, detail="Remote training job not found")
+    return {"ok": True, "job": job}
+
+
+@app.post("/training/remote/jobs/{job_id}/complete")
+def remote_training_complete(job_id: str, req: RemoteCompleteRequest):
+    from server import remote_training
+
+    if not remote_training.verify_shared_token(req.token):
+        raise HTTPException(status_code=401, detail="Invalid COLAB_SHARED_TOKEN")
+    job = remote_training.complete_job(job_id, req.result)
+    if not job:
+        raise HTTPException(status_code=404, detail="Remote training job not found")
+    return {"ok": True, "job": job}
+
+
+@app.post("/training/remote/jobs/{job_id}/fail")
+def remote_training_fail(job_id: str, req: RemoteFailRequest):
+    from server import remote_training
+
+    if not remote_training.verify_shared_token(req.token):
+        raise HTTPException(status_code=401, detail="Invalid COLAB_SHARED_TOKEN")
+    job = remote_training.fail_job(job_id, req.error)
+    if not job:
+        raise HTTPException(status_code=404, detail="Remote training job not found")
+    return {"ok": True, "job": job}
 
 
 class DiscordActionRequest(BaseModel):

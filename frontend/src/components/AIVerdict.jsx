@@ -33,27 +33,65 @@ const CONFIG = {
   },
 }
 
-const SEVERITY_COLOR = {
-  low:    'bg-sky-500/10 text-sky-400 border-sky-500/20',
-  medium: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-  high:   'bg-rose-500/10 text-rose-400 border-rose-500/20',
+const SEVERITY_TAG_COLOR = {
+  None:     'bg-zinc-700/40 text-zinc-300 border-zinc-600/40',
+  Low:      'bg-sky-500/10 text-sky-300 border-sky-500/30',
+  Medium:   'bg-amber-500/10 text-amber-300 border-amber-500/30',
+  High:     'bg-rose-500/10 text-rose-300 border-rose-500/30',
+  Critical: 'bg-rose-500/20 text-rose-200 border-rose-500/50',
 }
 
-const REASON_LABEL = {
-  clean:          'Clean',
-  spam:           'Spam',
-  hate_speech:    'Hate Speech',
-  harassment:     'Harassment',
-  misinformation: 'Misinformation',
-  self_harm:      'Self Harm',
-  violence:       'Violence',
-  sexual_content: 'Sexual Content',
+const SAFETY_STATUS_COLOR = {
+  Safe:      'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
+  Sensitive: 'bg-amber-500/10 text-amber-300 border-amber-500/30',
+  Unsafe:    'bg-rose-500/10 text-rose-300 border-rose-500/30',
+}
+
+const SENTIMENT_COLOR = {
+  Positive: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
+  Negative: 'bg-rose-500/10 text-rose-300 border-rose-500/30',
+  Neutral:  'bg-zinc-700/40 text-zinc-300 border-zinc-600/40',
+  Mixed:    'bg-indigo-500/10 text-indigo-300 border-indigo-500/30',
+}
+
+function Pill({ className = '', children }) {
+  return (
+    <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${className}`}>
+      {children}
+    </span>
+  )
+}
+
+function Field({ label, value, accent = 'text-zinc-200' }) {
+  return (
+    <div className="flex items-center justify-between gap-3 text-xs">
+      <span className="text-zinc-500">{label}</span>
+      <span className={`font-medium tabular-nums ${accent}`}>{value || '—'}</span>
+    </div>
+  )
 }
 
 export default function AIVerdict({ verdict }) {
   if (!verdict) return null
-  const { decision, reason_code, severity, confidence, explanation, model } = verdict
+  const {
+    decision,
+    confidence,
+    explanation,
+    model,
+    sentiment,
+    safety,
+    severity_label,
+    intent,
+  } = verdict
   const c = CONFIG[decision] ?? CONFIG.escalate
+
+  const sentimentLabel    = sentiment?.label || 'Neutral'
+  const sentimentSub      = sentiment?.subcategory || '—'
+  const safetyStatus      = safety?.status || 'Safe'
+  const safetyCategory    = safety?.category || 'Clean'
+  const severityDisplay   = severity_label || (verdict.severity ? verdict.severity[0].toUpperCase() + verdict.severity.slice(1) : 'None')
+  const intentDisplay     = intent || '—'
+  const confidencePct     = Math.round((Number(confidence) || 0) * 100)
 
   return (
     <div className={`rounded-2xl border ${c.ring} ${c.glow} ${c.dim} p-6 animate-slide-up`}>
@@ -64,33 +102,51 @@ export default function AIVerdict({ verdict }) {
       </div>
 
       {/* big decision badge */}
-      <div className="flex items-center gap-3 mb-6">
+      <div className="flex items-center gap-3 mb-5">
         <span className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold tracking-wide ${c.badge}`}>
           <c.Icon className="w-4 h-4" />
           {c.label}
         </span>
       </div>
 
-      {/* reason + severity row */}
+      {/* taxonomy pills */}
       <div className="flex flex-wrap gap-2 mb-5">
-        <span className="bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs font-medium px-3 py-1 rounded-lg">
-          {REASON_LABEL[reason_code] ?? reason_code}
-        </span>
-        <span className={`text-xs font-semibold px-3 py-1 rounded-lg border capitalize ${SEVERITY_COLOR[severity] ?? SEVERITY_COLOR.medium}`}>
-          {severity} severity
-        </span>
+        <Pill className={SENTIMENT_COLOR[sentimentLabel] || SENTIMENT_COLOR.Neutral}>
+          {sentimentLabel}
+          <span className="ml-1 text-zinc-400 font-normal">· {sentimentSub}</span>
+        </Pill>
+        <Pill className={SAFETY_STATUS_COLOR[safetyStatus] || SAFETY_STATUS_COLOR.Safe}>
+          {safetyStatus}
+          <span className="ml-1 text-zinc-400 font-normal">· {safetyCategory}</span>
+        </Pill>
+        <Pill className={SEVERITY_TAG_COLOR[severityDisplay] || SEVERITY_TAG_COLOR.Low}>
+          severity · {severityDisplay}
+        </Pill>
+        <Pill className="bg-zinc-800 text-zinc-300 border-zinc-700">
+          intent · {intentDisplay}
+        </Pill>
+      </div>
+
+      {/* structured field grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 mb-5">
+        <Field label="Sentiment label" value={sentimentLabel} />
+        <Field label="Sentiment subcategory" value={sentimentSub} />
+        <Field label="Safety status" value={safetyStatus} />
+        <Field label="Safety category" value={safetyCategory} />
+        <Field label="Severity" value={severityDisplay} />
+        <Field label="Intent" value={intentDisplay} />
       </div>
 
       {/* confidence bar */}
       <div className="mb-5">
         <div className="flex justify-between text-xs mb-1.5">
           <span className="text-zinc-500">Confidence</span>
-          <span className={`font-bold tabular-nums ${c.text}`}>{Math.round(confidence * 100)}%</span>
+          <span className={`font-bold tabular-nums ${c.text}`}>{confidencePct}%</span>
         </div>
         <div className="h-2 bg-zinc-800 rounded-full overflow-hidden">
           <div
             className={`h-full rounded-full score-fill ${c.bar}`}
-            style={{ width: `${confidence * 100}%` }}
+            style={{ width: `${confidencePct}%` }}
           />
         </div>
       </div>

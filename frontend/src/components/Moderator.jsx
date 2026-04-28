@@ -147,8 +147,11 @@ export default function Moderator({ onBack }) {
   const [thinkingSummary, setThinkingSummary] = useState('')
   const [detailedReasoning, setDetailedReasoning] = useState('')
   const [displayedReasoning, setDisplayedReasoning] = useState('') // For typewriter effect
+  const [trainState, setTrainState] = useState({ running: false, last_status: 'idle', ended_at: null })
+  const [trainNote, setTrainNote] = useState('')
   const thinkingIntervalRef = useRef(null)
   const reasoningIntervalRef = useRef(null)
+  const trainingPollRef = useRef(null)
 
   const handleModerate = useCallback(async () => {
     if (!content.trim()) return
@@ -201,19 +204,59 @@ export default function Moderator({ onBack }) {
     }
   }, [content, platform])
 
-  const handleFeedback = useCallback(async (rating, comment) => {
+  const stopTrainingPoll = useCallback(() => {
+    if (trainingPollRef.current) {
+      clearInterval(trainingPollRef.current)
+      trainingPollRef.current = null
+    }
+  }, [])
+
+  const startTrainingPoll = useCallback(() => {
+    stopTrainingPoll()
+    trainingPollRef.current = setInterval(async () => {
+      try {
+        const status = await api.trainingStatus()
+        setTrainState(status)
+        if (!status.running) {
+          stopTrainingPoll()
+          setTrainNote(status.last_status === 'success' ? 'Training completed' : 'Training finished with error')
+        }
+      } catch {
+        // Silent fail; status is non-critical UI decoration.
+      }
+    }, 1800)
+  }, [stopTrainingPoll])
+
+  const handleFeedback = useCallback(async (rating, comment, recommendations, expected) => {
     setPhase('submitting')
     try {
-      await api.feedback({ ...verdict, rating, comment: comment || null })
-      const entry = { ...verdict, rating, comment }
+      const result = await api.feedback({
+        ...verdict,
+        rating,
+        comment: comment || null,
+        recommendations: recommendations || [],
+        expected: expected || null,
+        sentiment: verdict?.sentiment ?? null,
+        safety: verdict?.safety ?? null,
+        severity_label: verdict?.severity_label ?? null,
+        intent: verdict?.intent ?? null,
+      })
+      const entry = { ...verdict, rating, comment, recommendations: recommendations || [], expected: expected || null }
       setHistory(h => [entry, ...h])
       setLastRating(rating)
       setPhase('rated')
+      if (result?.training_triggered) {
+        setTrainNote('Training started')
+        setTrainState((s) => ({ ...s, running: true }))
+        startTrainingPoll()
+      } else if (result?.message) {
+        setTrainNote(result.message)
+      }
     } catch (e) {
       setError(e.message)
       setPhase('verdict')
     }
-  }, [verdict])
+  }, [verdict, startTrainingPoll])
 
   const reset = () => {
     setPhase('input')
@@ -265,6 +308,8 @@ export default function Moderator({ onBack }) {
     }
   }, [phase, reasoningSteps])
 
+  useEffect(() => () => stopTrainingPoll(), [stopTrainingPoll])
+
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col">
       {/* Header */}
@@ -304,6 +349,19 @@ export default function Moderator({ onBack }) {
               <p className="text-zinc-400">
                 The AI will moderate it — approve, remove, or escalate — then you rate how well it did.
               </p>
+              {(trainState.running || trainNote) && (
+                <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900/70 px-3 py-1.5 text-xs text-zinc-300">
+                  {trainState.running ? (
+                    <>
+                      <span className="w-3 h-3 border-2 border-indigo-400/40 border-t-indigo-300 rounded-full animate-spin" />
+                      Training in progress...
+                    </>
+                  ) : (
+                    <span className="text-emerald-400">●</span>
+                  )}
+                  <span>{trainState.running ? 'Feedback run started' : trainNote}</span>
+                </div>
+              )}
             </div>
 
             <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-4">
@@ -486,6 +544,7 @@ export default function Moderator({ onBack }) {
                     decision={verdict.decision}
                     onSubmit={handleFeedback}
                     loading={phase === 'submitting'}
+                    verdict={verdict}
                   />
                 </div>
               </div>
@@ -500,6 +559,23 @@ export default function Moderator({ onBack }) {
               <Star className="w-10 h-10 mx-auto mb-4 text-indigo-400" />
               <p className="text-4xl font-black text-zinc-100 mb-1">{lastRating}<span className="text-xl font-normal text-zinc-500">/10</span></p>
               <p className="text-zinc-400 text-sm">You rated the AI's decision</p>
+              {(trainState.running || trainNote) && (
+                <div className="mt-3 text-xs text-zinc-400 flex items-center justify-center gap-2">
+                  {trainState.running ? (
+                    <>
+                      <span className="w-3 h-3 border-2 border-indigo-400/40 border-t-indigo-300 rounded-full animate-spin" />
+                      Training started...
+                    </>
+                  ) : (
+                    <>
+                      <span className={trainState.last_status === 'success' ? 'text-emerald-400' : 'text-amber-400'}>
+                        ●
+                      </span>
+                      {trainNote || 'Training complete'}
+                    </>
+                  )}
+                </div>
+              )}
             </div>
             <button
               onClick={reset}
